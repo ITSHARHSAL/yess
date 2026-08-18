@@ -1,0 +1,492 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff758c,
+            #ff7eb3
+        );
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   DEVELOPER CREDIT
+========================= */
+
+.developer {
+    position: fixed;
+
+    top: 10px;
+    right: 15px;
+
+    z-index: 1000;
+
+    font-size: 11px;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    letter-spacing: 0.3px;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   SCREEN
+========================= */
+
+.screen {
+    min-height: 100vh;
+
+    width: 100%;
+
+    display: none;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+    animation: screenIn 0.6s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+
+/* =========================
+   EMOJI
+========================= */
+
+.emoji {
+    font-size: 90px;
+
+    margin-bottom: 20px;
+
+    animation:
+        floating 2s ease-in-out infinite;
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+h1 {
+    color: white;
+
+    font-size: clamp(30px, 7vw, 52px);
+
+    margin-bottom: 18px;
+
+    text-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+p {
+    color: white;
+
+    font-size: clamp(18px, 4vw, 23px);
+
+    line-height: 1.6;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   BUTTON AREA
+========================= */
+
+.buttons {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    min-height: 60px;
+
+    position: relative;
+}
+
+
+/* =========================
+   ALL BUTTONS
+========================= */
+
+button {
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+    transform: scale(0.92);
+}
+
+
+/* =========================
+   YES BUTTON
+========================= */
+
+.yes-btn {
+    background: white;
+
+    color: #ff2d55;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.yes-btn:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =========================
+   NO BUTTON
+========================= */
+
+.no-btn {
+    background:
+        rgba(255, 255, 255, 0.25);
+
+    color: white;
+
+    border:
+        2px solid rgba(255, 255, 255, 0.7);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   AKANSHA PHOTO
+========================= */
+
+.her-photo {
+    width: 180px;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    border-radius: 25px;
+
+    border: 5px solid white;
+
+    box-shadow:
+        0 10px 35px rgba(255, 255, 255, 0.45);
+
+    margin:
+        5px 0 25px;
+
+    animation:
+        photoAppear 0.9s ease;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.her-photo:hover {
+    transform:
+        scale(1.04)
+        rotate(1deg);
+}
+
+
+/* =========================
+   FINAL SCREEN
+========================= */
+
+.final-screen {
+    background:
+        radial-gradient(
+            circle at center,
+            #ffb6cf,
+            #ff5c8a,
+            #c62c65
+        );
+
+    overflow-y: auto;
+}
+
+
+.big-heart {
+    font-size: 110px;
+
+    animation:
+        heartBeat 1s infinite;
+
+    margin-bottom: 10px;
+}
+
+
+.final-screen h1 {
+    font-size:
+        clamp(30px, 8vw, 60px);
+
+    margin-bottom: 15px;
+}
+
+
+.success {
+    background:
+        rgba(255, 255, 255, 0.2);
+
+    padding:
+        18px 28px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+
+    backdrop-filter: blur(5px);
+}
+
+
+.success strong {
+    color: white;
+
+    font-size: 20px;
+}
+
+
+.love {
+    color: white;
+
+    font-size: 20px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+    font-size: 28px;
+
+    margin-bottom: 10px;
+
+    animation:
+        floating 2s ease-in-out infinite;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes screenIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            scale(0.92)
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-12px);
+    }
+}
+
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform:
+            scale(1);
+    }
+
+    50% {
+        transform:
+            scale(1.25);
+    }
+}
+
+
+@keyframes photoAppear {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(0.5)
+            rotate(-8deg);
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            scale(1.05)
+            rotate(2deg);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(0);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .developer {
+        top: 8px;
+
+        right: 10px;
+
+        font-size: 9px;
+    }
+
+
+    .screen {
+        padding:
+            30px 15px;
+    }
+
+
+    .emoji {
+        font-size: 75px;
+    }
+
+
+    h1 {
+        font-size: 30px;
+    }
+
+
+    p {
+        font-size: 18px;
+    }
+
+
+    .buttons {
+        gap: 12px;
+    }
+
+
+    button {
+        padding:
+            13px 22px;
+
+        font-size: 15px;
+    }
+
+
+    .big-heart {
+        font-size: 85px;
+    }
+
+
+    .her-photo {
+        width: 150px;
+
+        height: 190px;
+
+        margin-bottom: 18px;
+    }
+
+
+    .success {
+        padding:
+            15px 20px;
+
+        font-size: 16px;
+    }
+
+
+    .success strong {
+        font-size: 17px;
+    }
+
+
+    .love {
+        font-size: 17px;
+    }
+}
